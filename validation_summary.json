@@ -1,0 +1,599 @@
+{
+  "validation_scope": "Packaging/harness validation only. All matrix runs used --backend fake (deterministic CPU responder, fake embeddings); accuracy numbers produced are NOT model results and must not be reported.",
+  "errors": [],
+  "source_bugs_for_parent": [],
+  "source": {
+    "path": "/root/repos/Financial-Agentic-Memory-V5",
+    "git_head": "82cac7f685c4e735ef552c0ec48d2a14b31a0f88",
+    "working_tree_modified": [
+      " M README.md",
+      " M requirements-gpu.txt",
+      " M requirements.txt",
+      " M retrieval_common.py",
+      " M run_knowledge_graph_benchmark_v3.py",
+      " M run_mcp_benchmark.py",
+      " M run_rag_benchmark.py",
+      " M semantic_models/broker.yaml",
+      " M semantic_models/edgar.yaml",
+      " M test_benchmark_compatibility.py",
+      "?? run_benchmark_matrix.py",
+      "?? test_matrix_refinements.py",
+      "?? test_rag_refinements.py",
+      "?? test_shared_refinements.py",
+      "?? test_sql_refinements.py"
+    ],
+    "generators_pipeline_git_diff_exit_code": 0,
+    "generators_pipeline_files": [
+      "build_universe.py",
+      "download_broker.py",
+      "download_edgar.py",
+      "filter_benchmark.py",
+      "generate_broker_benchmark.py",
+      "generate_edgar_benchmark.py",
+      "pipeline_common.py"
+    ],
+    "note": "Distribution copies the CURRENT working tree (includes uncommitted runner/README edits); generators/pipeline equal HEAD."
+  },
+  "data_files": {
+    "artifacts/benchmarks/broker.filtered10.parquet": {
+      "source": "artifacts/benchmarks/broker_filter10.filtered.parquet",
+      "bytes": 1534864,
+      "sha256": "1d7f3b508b32fa0dda9fb6b8995f6e30d0efe08c5cc55e68c8fe2d9873d14981",
+      "byte_identical_to_source": true
+    },
+    "artifacts/benchmarks/broker.filtered10.metadata.parquet": {
+      "source": "artifacts/benchmarks/broker_filter10.filtered.metadata.parquet",
+      "bytes": 9226,
+      "sha256": "dd00a901305d709310c10739ef0e9083d6516545717cea0f0f0caf5a747412eb",
+      "byte_identical_to_source": true
+    },
+    "artifacts/benchmarks/edgar.filtered10.parquet": {
+      "source": "artifacts/benchmarks/edgar_filter10.filtered.parquet",
+      "bytes": 2275350,
+      "sha256": "7db46d721c846fe63f5feb3159130d850b0aab6950acdc311d540a9c9d386321",
+      "byte_identical_to_source": true
+    },
+    "artifacts/benchmarks/edgar.filtered10.metadata.parquet": {
+      "source": "artifacts/benchmarks/edgar_filter10.filtered.metadata.parquet",
+      "bytes": 11050,
+      "sha256": "7193c31bda93543742085f90d7a24b983aa2cfa5323053051bd7291dbb9ea9fe",
+      "byte_identical_to_source": true
+    }
+  },
+  "dataset_verification": {
+    "broker": {
+      "rows": 2300,
+      "metadata_item_count": 2300,
+      "items_sha256": "4634392d792fe47d3ad0333b21e520e42ffe8cee7508fad2ee7d986d914fc9e9",
+      "checksum_verified_by_pipeline_common.read_benchmark": true,
+      "equals_expected_2300": true
+    },
+    "edgar": {
+      "rows": 2300,
+      "metadata_item_count": 2300,
+      "items_sha256": "f0db76c1d0f3aeb1da05598d860b847cc6bf81bcdb201a500cfb591447552efc",
+      "checksum_verified_by_pipeline_common.read_benchmark": true,
+      "equals_expected_2300": true
+    }
+  },
+  "tests": {
+    "test_benchmark_compatibility.py": {
+      "ran": "Ran 14 tests in 0.686s",
+      "result": "OK"
+    },
+    "test_matrix_refinements.py": {
+      "ran": "Ran 11 tests in 4.864s",
+      "result": "OK"
+    },
+    "test_rag_refinements.py": {
+      "ran": "Ran 11 tests in 0.754s",
+      "result": "OK"
+    },
+    "test_shared_refinements.py": {
+      "ran": "Ran 28 tests in 0.766s",
+      "result": "OK"
+    },
+    "test_sql_refinements.py": {
+      "ran": "Ran 13 tests in 2.078s",
+      "result": "OK"
+    },
+    "unittest_discover(-s dist -p test_*.py, cwd=dist, PYTHONPATH=dist)": {
+      "ran": "Ran 77 tests in 8.869s",
+      "result": "OK"
+    }
+  },
+  "runner_self_tests": {
+    "run_knowledge_graph_benchmark_v3.py --self-test": {
+      "passed_line": [
+        "fam.knowledge_graph: knowledge_graph_v3 harness self-test passed for both domains"
+      ]
+    },
+    "run_llm_benchmark.py --self-test": {
+      "passed_line": [
+        "fam.llm: llm harness self-test passed for both domains",
+        "fam.llm: LLM self-test passed"
+      ]
+    },
+    "run_mcp_benchmark.py --self-test": {
+      "passed_line": [
+        "fam.mcp: mcp harness self-test passed for both domains"
+      ]
+    },
+    "run_rag_benchmark.py --self-test": {
+      "passed_line": [
+        "fam.rag: rag harness self-test passed for both domains",
+        "fam.rag: rag harness self-test passed for both domains",
+        "fam.rag: RAG self-test passed (rankers tfidf, bm25, minilm, bge_m3, dense, hybrid)"
+      ]
+    }
+  },
+  "fake_matrix": {
+    "command": "run_benchmark_matrix.py --backend fake --models 'Qwen3.5 (4B)' --inputs <dist>/artifacts/benchmarks/{broker,edgar}.filtered10.parquet --methods llm mcp rag knowledge_graph_v3 --temperatures 0 0.6 0.8 1 --repeats 1 --per-level 1 --bootstrap-samples 50 --sweep-dir /root/work/benchmark-validation-final",
+    "exit_code": 0,
+    "cells": 32,
+    "expected_cells": 32,
+    "all_cells_complete": true,
+    "sweep_summary_rows": 80,
+    "expected_summary_rows": 80,
+    "results_per_cell": {
+      "10": 24,
+      "20": 8
+    },
+    "per_result_latency_nonfinite_total": 0,
+    "per_result_latency_all_finite": true,
+    "results_total": 400,
+    "latency_sources": {
+      "fake_responder_wall_clock": 400
+    },
+    "summary_latency_mean_p95_finite_all_rows": true,
+    "summary_latency_bad_rows": [],
+    "cell_csv_row_counts": {
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag/dense_audit.csv": 278,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag/retrieval_summary.csv": 44,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag/dense_audit.csv": 258,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag/retrieval_summary.csv": 44,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag/dense_audit.csv": 278,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag/retrieval_summary.csv": 44,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag/dense_audit.csv": 258,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag/retrieval_summary.csv": 44,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag/dense_audit.csv": 278,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag/retrieval_summary.csv": 44,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag/dense_audit.csv": 258,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag/retrieval_summary.csv": 44,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag/dense_audit.csv": 278,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag/retrieval_summary.csv": 44,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/knowledge_graph_v3/results.csv": 10,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/knowledge_graph_v3/summary.csv": 32,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/llm/results.csv": 10,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/llm/summary.csv": 32,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/mcp/results.csv": 10,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/mcp/summary.csv": 32,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag/retrieval_appendix.csv": 88,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag/results.csv": 20,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag/dense_audit.csv": 258,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag/summary.csv": 64,
+      "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag/retrieval_summary.csv": 44
+    },
+    "raw_output_columns_all_cells": true,
+    "rag_main_k": [
+      {
+        "cell": "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag",
+        "k_rules": [
+          "gold_count"
+        ],
+        "distinct_k": [
+          1,
+          2,
+          4
+        ],
+        "k_equals_gold_count_all": true,
+        "n": 20
+      }
+    ],
+    "rag_dense_audit": [
+      {
+        "cell": "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag",
+        "rows": 278,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 278,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag",
+        "rows": 258,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 258,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag",
+        "rows": 278,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 278,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag",
+        "rows": 258,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 258,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag",
+        "rows": 278,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 278,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag",
+        "rows": 258,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 258,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag",
+        "rows": 278,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 278,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag",
+        "rows": 258,
+        "embedding_models": [
+          "BAAI/bge-m3",
+          "sentence-transformers/all-MiniLM-L6-v2"
+        ],
+        "embedding_is_fake": [
+          "True"
+        ],
+        "expected_rows": 258,
+        "all_pairs_present_both_models": true,
+        "duplicate_pairs": 0
+      }
+    ],
+    "rag_appendix_csv": [
+      {
+        "cell": "Qwen3.5_4B/temp_0/rep0_seed42/broker/rag",
+        "present": true,
+        "rows": 88
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0/rep0_seed42/edgar/rag",
+        "present": true,
+        "rows": 88
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p6/rep0_seed42/broker/rag",
+        "present": true,
+        "rows": 88
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p6/rep0_seed42/edgar/rag",
+        "present": true,
+        "rows": 88
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p8/rep0_seed42/broker/rag",
+        "present": true,
+        "rows": 88
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_0p8/rep0_seed42/edgar/rag",
+        "present": true,
+        "rows": 88
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_1/rep0_seed42/broker/rag",
+        "present": true,
+        "rows": 88
+      },
+      {
+        "cell": "Qwen3.5_4B/temp_1/rep0_seed42/edgar/rag",
+        "present": true,
+        "rows": 88
+      }
+    ],
+    "resume_rerun_exit_code": 0,
+    "resume_rerun_note": "second identical invocation skipped all complete cells (no output, exit 0)",
+    "summary_only_exit_code": 0,
+    "summary_only_last_line": [
+      "80 summary rows; /root/work/benchmark-validation-final/sweep_summary.json"
+    ],
+    "rag_checks_all_cells": {
+      "main_k_dynamic_gold_count_all": true,
+      "audit_all_pairs_both_fake_models": true,
+      "appendix_csv_present_all": true,
+      "rag_cells": 8
+    }
+  },
+  "default_dry_run": {
+    "exit_code": 0,
+    "manifest_keys": [
+      "format",
+      "plan_sha256",
+      "created_at",
+      "python",
+      "sweep_dir",
+      "model_registry",
+      "models",
+      "temperatures",
+      "repeats_stochastic",
+      "repeats_greedy",
+      "seed",
+      "split_seed",
+      "split_seed_support",
+      "cost_flag_support",
+      "costs",
+      "inputs",
+      "domains",
+      "methods",
+      "backend",
+      "passthrough",
+      "warnings",
+      "sampling_unit",
+      "cells"
+    ],
+    "files_written": [
+      "manifest.json"
+    ],
+    "n_files": 1,
+    "run_metadata_written": 0,
+    "results_written": 0,
+    "log_tail": [
+      "Phi_4_14B/temp_1/rep2_seed44/edgar/knowledge_graph_v3\tnew\t/usr/bin/python3 /root/work/financial-agentic-memory-refined/run_knowledge_graph_benchmark_v3.py --input /root/work/financial-agentic-memory-refined/artifacts/benchmarks/edgar.filtered10.parquet --run-dir /root/work/benchmark-validation-dryrun/Phi_4_14B/temp_1/rep2_seed44/edgar/knowledge_graph_v3 --backend vllm --temperature 1.0 --seed 44 --batch-size 32 --max-tokens 2048 --max-model-len 16384 --split all --model microsoft/phi-4 --split-seed 42",
+      "640 cells; manifest: /root/work/benchmark-validation-dryrun/manifest.json"
+    ],
+    "plan_key": "cells",
+    "cells": 640,
+    "models": 8,
+    "temps": [
+      0.0,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "domains": [
+      "broker",
+      "edgar"
+    ],
+    "methods": [
+      "knowledge_graph_v3",
+      "llm",
+      "mcp",
+      "rag"
+    ],
+    "expected_cells": 640,
+    "dry_run_executed_nothing": true
+  },
+  "checks": {
+    "data_byte_identical": true,
+    "datasets_2300_checksum_ok": true,
+    "generators_pipeline_match_head": true,
+    "unit_tests_ok": true,
+    "self_tests_ok": true,
+    "fake_matrix_32_cells_complete": true,
+    "summary_rows_80": true,
+    "per_result_latency_finite_400": true,
+    "latency_source_fake_responder_wall_clock": true,
+    "summary_latency_mean_p95_finite": true,
+    "no_source_bugs_outstanding": true,
+    "raw_output_columns": true,
+    "main_k_dynamic_gold_count_all": true,
+    "audit_all_pairs_both_fake_models": true,
+    "appendix_csv_present_all": true,
+    "default_dry_run_640_cells": true
+  },
+  "overall": "PASS",
+  "external_artifacts": {
+    "sweep_dir": "/root/work/benchmark-validation-final",
+    "dry_run_dir": "/root/work/benchmark-validation-dryrun",
+    "logs": "/root/work/validation-logs"
+  }
+}

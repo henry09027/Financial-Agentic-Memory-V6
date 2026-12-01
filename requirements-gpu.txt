@@ -1,0 +1,12 @@
+# GPU runners: run_llm_benchmark.py, run_mcp_benchmark.py, run_rag_benchmark.py,
+# run_knowledge_graph_benchmark_v3.py, and run_benchmark_matrix.py which launches them.
+# Linux, Python 3.11+, NVIDIA GPU and a driver compatible with the vLLM CUDA wheel.
+# Use a clean environment; let vLLM resolve its matching torch build.
+# Not verified on GPU here: support for every model in retrieval_common.MODEL_NAMES under this
+# vLLM version is not guaranteed; smoke-test each model and pin a newer vLLM only after verifying it.
+vllm==0.34.0       # version pinned by the original MCP pilot
+huggingface_hub    # gated models (Gemma) need accepted licence + HF login/HF_TOKEN
+PyYAML
+pyarrow>=14
+numpy              # bootstrap confidence intervals (runners and matrix summary)
+sentence-transformers>=3.0   # run_rag_benchmark.py minilm/bge_m3/dense/hybrid rankers

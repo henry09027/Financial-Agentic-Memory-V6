@@ -1,0 +1,13 @@
+# Running the packaged benchmark needs only requirements-gpu.txt (GPU runs) or the CPU block below.
+# Steps 0-1 (historical generation; not needed to run the packaged data):
+requests>=2.31
+pandas>=2.0
+lxml>=4.9          # pandas.read_html for the Wikipedia universe
+yfinance==0.2.66   # pinned: verified-empty detection depends on this version's exception text
+# Step 2 generators, all runners and CPU tests: Parquet I/O. Benchmark content is identical across
+# pyarrow versions (check items_sha256 in the .metadata.parquet files); pin an exact pyarrow version
+# too if you need byte-identical files.
+pyarrow>=14
+# CPU tests and runner self-tests (semantic-model YAML) and the run_benchmark_matrix.py cluster bootstrap.
+PyYAML
+numpy
